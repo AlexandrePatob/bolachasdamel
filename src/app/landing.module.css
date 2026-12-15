@@ -172,3 +172,26 @@
   .heroImage { border-radius: 12px; }
   .productPoster > img { padding-bottom: 59px; }
 }
+
+.poster { position: relative; aspect-ratio: 3 / 4; }
+.poster img { object-fit: contain; border-radius: 12px; }
+.choice { margin-top: 14px; }
+.choice p { font-size: 14px; max-width: none; }
+.choice select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--plum);
+  padding: 0 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.choice select:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.choice .button { width: 100%; justify-content: center; min-height: 46px; margin-top: 10px; }
+.gallery { row-gap: 44px; }
+@media (min-width: 601px) and (max-width: 939px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

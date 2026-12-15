@@ -16,29 +16,38 @@ export const business = {
   country: 'BR',
 } as const;
 
-export const teacherGift = {
-  name: 'Caneca personalizada + 8 bolachas',
-  description: 'Caneca personalizada para o Dia dos Professores com 8 bolachas em formato de lápis com chocolate.',
-  image: '/images/landing/kit-professores.png',
-  price: 45,
-  priceLabel: 'R$ 45,00',
-  whatsappUrl: `${business.whatsapp}?text=${encodeURIComponent('Olá! Tenho interesse no kit de Dia dos Professores de R$ 45,00: caneca personalizada com 8 bolachas em formato de lápis com chocolate. Gostaria de combinar a personalização e confirmar a disponibilidade.')}`,
-} as const;
+export const catalog = [
+  { page: 7, name: 'Trio de Árvores', options: [['Caixa com três árvores', 27]] },
+  { page: 2, name: 'Árvore Recheada', options: [['Árvore 3D com 11 bolachas amanteigadas', 18, '11 bolachas amanteigadas']] },
+  { page: 14, name: 'Lanche do Bom Velhinho', options: [['Caneca personalizada e cookie grande com gotas de chocolate', 50, 'Caneca personalizada + cookie']] },
+  { page: 11, name: 'Bolachas avulsas', options: [
+    ['Amanteigada', 4.5],
+    ['Recheada com doce de leite ou goiabada', 5.75, 'Doce de leite ou goiabada'],
+    ['Recheada e coberta com chocolate preto ou branco', 7.5, 'Com cobertura'],
+  ] },
+  { page: 5, name: 'Envelopes de Natal', options: [['6 amanteigadas', 15], ['6 decoradas', 20]] },
+  { page: 4, name: 'Tubinhos', options: [['10 amanteigadas', 15.5], ['8 bolachas com chocolate', 18, '8 com chocolate']] },
+  { page: 13, name: 'Cookie de Natal', options: [['Cookie grande com gotas de chocolate', 13.2, 'Cookie grande com gotas de chocolate']] },
+  { page: 6, name: 'Tirinha de Bonecos', options: [['4 bolachas amanteigadas decoradas', 14.9, '4 bolachas decoradas']] },
+  { page: 3, name: 'Quadradinhos com chocolate', options: [['8 amanteigadas com quadradinhos de chocolate', 17, '8 amanteigadas com chocolate']] },
+  { page: 9, name: 'Passa Tempo de Natal', options: [['10 bolachas amanteigadas', 16]] },
+  { page: 8, name: 'Presépio', options: [['Lata com 9 bolachas amanteigadas', 22, 'Lata com 9 amanteigadas']] },
+  { page: 10, name: 'Lata Recheada', options: [['8 bolachas com doce de leite e cobertura de chocolate', 35, '8 bolachas com doce de leite e chocolate']] },
+  { page: 12, name: 'Para decorar', options: [['15 bolachas e glacê verde, vermelho, branco e laranja', 56, '15 bolachas e 4 cores de glacê']] },
+] as const;
 
 export const faq = [
   {
-    question: 'O que vem no kit de R$ 45,00?',
-    answer: `${teacherGift.description} O kit custa ${teacherGift.priceLabel}. Combine a personalização e consulte a disponibilidade pelo WhatsApp.`,
+    question: 'Até quando posso encomendar?',
+    answer: 'Recebemos encomendas de Natal até 22 de dezembro de 2026. Confirme a disponibilidade do modelo e a data de entrega ou retirada pelo WhatsApp.',
   },
   {
-    question: 'Escolas e empresas podem presentear toda a equipe?',
-    answer:
-      'Sim! Atendemos pedidos de escolas, instituições e empresas que querem homenagear professores e equipes. Envie a quantidade estimada e sua ideia de personalização para combinar modelos, apresentação e orçamento.',
+    question: 'Como funciona o pagamento?',
+    answer: 'O pagamento é via Pix, com 50% do valor na confirmação do pedido.',
   },
   {
-    question: 'Também fazem personalizados para outras ocasiões?',
-    answer:
-      'Sim. Além do Dia dos Professores, criamos bolachas e biscoitos para festas, presentes e ações de marca. Compartilhe seu tema ou referência; a equipe avalia formatos, decoração e apresentação antes da confirmação da encomenda.',
+    question: 'Posso personalizar os presentes?',
+    answer: 'Sim. Envie sua ideia, a quantidade e a data desejada para consultar modelos, embalagens e valores.',
   },
   {
     question: 'Qual é o pedido mínimo e o prazo de produção?',
@@ -57,14 +66,13 @@ export const faq = [
   },
 ] as const;
 
-const title = 'Presentes para o Dia dos Professores | Bolachas da Mel';
-const description =
-  'Presenteie no Dia dos Professores com bolachas e biscoitos personalizados em Curitiba. Para famílias, escolas e equipes. Peça seu orçamento pelo WhatsApp.';
+const title = 'Bolachas de Natal 2026 em Curitiba | Bolachas da Mel';
+const description = 'Veja o catálogo de Natal com bolachas a partir de R$ 4,50 e kits para presentear. Encomendas até 22/12 pelo WhatsApp.';
 const shareImage = {
-  url: teacherGift.image,
-  width: 1024,
-  height: 1536,
-  alt: teacherGift.description,
+  url: '/images/landing/natal/1.jpg',
+  width: 1055,
+  height: 1491,
+  alt: 'Catálogo de Natal 2026 da Bolachas da Mel',
 };
 
 export const landingMetadata: Metadata = {
@@ -137,36 +145,21 @@ export const landingStructuredData = {
       inLanguage: 'pt-BR',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
-    {
-      '@type': 'Service',
-      '@id': `${SITE_URL}/#personalizados`,
-      name: 'Presentes personalizados para o Dia dos Professores',
-      serviceType: 'Bolachas e biscoitos personalizados sob encomenda',
-      description:
-        'Bolachas e biscoitos personalizados para presentear professores, com pedidos de famílias, alunos, escolas e empresas. Também atende celebrações e ações de marca. Orçamento e disponibilidade são confirmados pela equipe.',
-      provider: { '@id': `${SITE_URL}/#organization` },
-      url: `${SITE_URL}/`,
-      audience: [
-        { '@type': 'BusinessAudience', audienceType: 'Escolas, instituições e empresas que presenteiam professores e equipes' },
-        { '@type': 'PeopleAudience', audienceType: 'Famílias e alunos que buscam presentes para professores e celebrações' },
-      ],
-    },
-    {
-      '@type': 'Product',
-      '@id': `${SITE_URL}/#kit-professores`,
-      name: teacherGift.name,
-      description: teacherGift.description,
-      image: `${SITE_URL}${teacherGift.image}`,
-      url: `${SITE_URL}/#kit-professores`,
-      brand: { '@id': `${SITE_URL}/#organization` },
-      offers: {
-        '@type': 'Offer',
-        price: teacherGift.price,
-        priceCurrency: 'BRL',
-        url: `${SITE_URL}/#kit-professores`,
-        seller: { '@id': `${SITE_URL}/#organization` },
-      },
-    },
+    ...catalog.flatMap(({ page, name, options }) =>
+      options.map(([detail, price]) => ({
+        '@type': 'Product',
+        name: `${name} — ${detail}`,
+        image: `${SITE_URL}/images/landing/natal/${page}.jpg`,
+        offers: {
+          '@type': 'Offer',
+          price,
+          priceCurrency: 'BRL',
+          priceValidUntil: '2026-12-22',
+          url: `${SITE_URL}/#natal-${page}`,
+          seller: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
+    ),
     {
       '@type': 'FAQPage',
       '@id': `${SITE_URL}/#duvidas`,

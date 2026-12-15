@@ -12,7 +12,7 @@ import styles from './QuoteForm.module.css';
 
 const initialDetails: QuoteDetails = {
   audience: 'personal',
-  occasion: 'Dia dos Professores',
+  occasion: 'Natal',
   customization: '',
   quantity: '',
   date: '',
@@ -45,7 +45,7 @@ export default function QuoteForm() {
       <noscript>
         <style>{'#quote-form { display: none; }'}</style>
         <div className={styles.form}>
-          <p>Para o Dia dos Professores ou outra ocasião, conte sua ideia: a personalização e a quantidade que você imagina.</p>
+          <p>Para o Natal ou outra ocasião, conte sua ideia: a personalização e a quantidade que você imagina.</p>
           <a className={styles.submit} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             Pedir orçamento pelo WhatsApp
           </a>
@@ -78,8 +78,8 @@ export default function QuoteForm() {
                 name="quote-audience"
               />
               <span>
-                <strong>Um professor especial</strong>
-                <small>Famílias, alunos e presentes</small>
+                <strong>Família e amigos</strong>
+                <small>Presentes pessoais</small>
               </span>
             </label>
             <label className={styles.audienceOption}>
@@ -91,8 +91,8 @@ export default function QuoteForm() {
                 name="quote-audience"
               />
               <span>
-                <strong>Minha escola ou equipe</strong>
-                <small>Escolas, empresas e grupos</small>
+                <strong>Minha empresa</strong>
+                <small>Clientes e equipes</small>
               </span>
             </label>
           </div>
@@ -110,7 +110,7 @@ export default function QuoteForm() {
             maxLength={120}
             value={details.occasion}
             onChange={(event) => update('occasion', event.target.value)}
-            placeholder={details.audience === 'business' ? 'Ex.: Dia dos Professores, homenagem à equipe' : 'Ex.: Dia dos Professores, aniversário, presente especial'}
+            placeholder={details.audience === 'business' ? 'Ex.: Natal, homenagem à equipe' : 'Ex.: Natal, aniversário, presente especial'}
           />
         </div>
 
@@ -122,7 +122,7 @@ export default function QuoteForm() {
             maxLength={600}
             value={details.customization}
             onChange={(event) => update('customization', event.target.value)}
-            placeholder={details.audience === 'business' ? 'Nome da escola, identidade visual, embalagem... conte sua ideia.' : 'Nome do professor, mensagem de carinho, cores... conte sua ideia.'}
+            placeholder={details.audience === 'business' ? 'Nome da empresa, identidade visual, embalagem... conte sua ideia.' : 'Nome de quem vai receber, mensagem de carinho, cores... conte sua ideia.'}
           />
         </div>
 
